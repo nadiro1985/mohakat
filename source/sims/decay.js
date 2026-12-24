@@ -49,7 +49,7 @@ function lab(el,api){const{ctl:c,main:a}=MH.bench(el),[sc,gr]=pair(a),svg=sc.fir
  const at=f=>{loop.stop();S.t=cur().win*Math.max(0,Math.min(1,f));paint()};
  const tr=MH.transport(a,{toggle(){if(loop.on)loop.stop();else{if(S.t>=cur().win)S.t=0;loop.start()}paint()},reset(){loop.stop();S.t=0;renew();paint()},scrub:at});
  // the same instant can be dragged on the graph itself
- const pt=e=>{const r=pl.svg.querySelector('clipPath rect');if(r)at((e.clientX-pl.svg.getBoundingClientRect().left-r.x.baseVal.value-7)/(r.width.baseVal.value-14)*S.rx/cur().win)};
+ const pt=e=>{const r=pl.svg.querySelector('clipPath rect');if(r)at((MH.at(e,pl.svg)[0]-r.x.baseVal.value-7)/(r.width.baseVal.value-14)*S.rx/cur().win)};
  pl.svg.style.cursor='ew-resize';pl.svg.onpointerdown=e=>{pl.svg.setPointerCapture(e.pointerId);pt(e)};pl.svg.onpointermove=e=>{if(e.buttons)pt(e)};
  const out=MH.strip(a);MH.laws(a,[[C.N,`N = ${N0h}·${ex('−λ·t')}`],[C.A,'A = λ·N'],[C.q,`λ = ln2 / ${T12}`],[C.q,'τ = 1 / λ']]);
  const tools=MH.tools(a),hide=MH.button(tools,{label:'',on(){S.hide=!S.hide;sync();paint()}}),keep=MH.button(tools,{label:'',on(){S.runs=S.runs.length?[]:[frozen(S.s,cur().win)];paint()}});MH.button(tools,{label:'ملاءمة السلّم',on(){S.rx=S.ry=0;paint()}});

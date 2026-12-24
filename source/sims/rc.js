@@ -104,7 +104,7 @@ function lab(el,api){
  const qs=MH.seg(r,{label:'المقدار المرسوم',value:S.q,options:Object.keys(d.q).map(q=>({v:q,label:m(name(S.k,q,sub))})),on:q=>{S.q=q;paint()}});qs.el.classList.add('qs');
  const gb=MH.node(r,'<div class="graph"></div>'),pl=MH.plot(gb,{label:'منحنى المقدار المختار بدلالة الزمن'}),sp=MH.node(gb,'<p class="soft"></p>');
  const seek=t=>{loop.stop();S.t=Math.max(0,Math.min(S.win,t));S.seen=Math.max(S.seen,S.t);S.ran=true;paint()};
- const pt=e=>{if(!g)return;const x=(e.clientX-pl.svg.getBoundingClientRect().left-g.L)/(g.W-g.L-g.R);seek(x*S.win)};pl.svg.onpointerdown=e=>{pl.svg.setPointerCapture(e.pointerId);pt(e)};pl.svg.onpointermove=e=>{if(e.buttons)pt(e)};
+ const pt=e=>{if(!g)return;const x=(MH.at(e,pl.svg)[0]-g.L)/(g.W-g.L-g.R);seek(x*S.win)};pl.svg.onpointerdown=e=>{pl.svg.setPointerCapture(e.pointerId);pt(e)};pl.svg.onpointermove=e=>{if(e.buttons)pt(e)};
  const tr=MH.transport(a,{toggle(){if(loop.on)loop.stop();else{if(S.t>=S.win)S.t=S.seen=0;loop.start()}paint()},reset(){loop.stop();S.t=S.seen=0;S.fr=S.pos===1?0:1;laws();grow();paint()},scrub:x=>seek(x*S.win)});
  const out=MH.strip(a),lb=MH.node(a,'<div></div>'),tools=MH.tools(a);
  const laws=()=>{lb.innerHTML='';MH.laws(lb,lawList())};laws();

@@ -56,7 +56,7 @@ const free=()=>{const a=document.activeElement;if(a&&a.matches('#page input'))a.
 function kit(el,api,o){const{ctl,main}=MH.bench(el);main.classList.add(o.cls||'x');const S=o.state;
  const box=MH.node(main,'<div></div>'),svg=MH.node(box,`<svg class="scene" style="height:${o.h}" role="img" aria-label="${o.label}"></svg>`),NS='http://www.w3.org/2000/svg',g=svg.appendChild(document.createElementNS(NS,'g'));
  const K={ctl,main,box,svg,F:{},handle(fn,look='',hit='<circle r="26" fill="transparent"/>'){const c=svg.appendChild(document.createElementNS(NS,'g'));c.setAttribute('class','hd');c.innerHTML=hit+look;let on=false;
-   c.onpointerdown=e=>{on=true;free();c.setPointerCapture(e.pointerId);e.preventDefault()};c.onpointermove=e=>{if(!on)return;const b=svg.getBoundingClientRect();K.halt(1);fn(e.clientX-b.left,e.clientY-b.top);K.paint()};c.onpointerup=c.onpointercancel=()=>on=false;c.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); // Safari does not apply touch-action to parts of a drawing
+   c.onpointerdown=e=>{on=true;free();c.setPointerCapture(e.pointerId);e.preventDefault()};c.onpointermove=e=>{if(!on)return;const b=svg.getBoundingClientRect();K.halt(1);const z=svg.clientWidth/b.width||1;fn((e.clientX-b.left)*z,(e.clientY-b.top)*z);K.paint()};c.onpointerup=c.onpointercancel=()=>on=false;c.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); // Safari does not apply touch-action to parts of a drawing
    return(x,y)=>{c.style.display=x==null?'none':'';if(x!=null)c.setAttribute('transform',`translate(${x} ${y})`)}}};
  // «تشغيل» moves one value slowly to and fro; «من جديد» gives back the value it had before
  let t=0,p=0,from=null;const k=o.keys;

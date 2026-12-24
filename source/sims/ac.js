@@ -133,8 +133,8 @@ const S2=v=>I.hide?'؟':v;
 
 function induct(el,api){const{ctl:c,main:a}=MH.bench(el);
  const svg=MH.node(a,'<svg class="scene grab" style="height:340px" role="img" aria-label="قضيب مغناطيسي أمام وشيعة موصولة بغلفانومتر"></svg>');
- const lim=x=>Math.max(0,Math.min(FAR,x)),at=e=>(svg.dataset.cx-(e.clientX-svg.getBoundingClientRect().left))/svg.dataset.k;let grab=null;
- svg.onpointerdown=e=>{const x=at(e);if(Math.abs(x-I.d)>.06||e.clientY-svg.getBoundingClientRect().top>svg.clientHeight/2)return;svg.setPointerCapture(e.pointerId);grab=I.d-x};svg.onpointermove=e=>{if(grab!==null&&e.buttons)move(lim(at(e)+grab),SPEED[1])};svg.onpointerup=svg.onpointercancel=()=>{grab=null};
+ const lim=x=>Math.max(0,Math.min(FAR,x)),at=e=>(svg.dataset.cx-(MH.at(e,svg)[0]))/svg.dataset.k;let grab=null;
+ svg.onpointerdown=e=>{const x=at(e);if(Math.abs(x-I.d)>.06||MH.at(e,svg)[1]>svg.clientHeight/2)return;svg.setPointerCapture(e.pointerId);grab=I.d-x};svg.onpointermove=e=>{if(grab!==null&&e.buttons)move(lim(at(e)+grab),SPEED[1])};svg.onpointerup=svg.onpointercancel=()=>{grab=null};
  const pr=MH.node(a,'<div class="row"></div>'),push=()=>I.fast?SPEED[1]:SPEED[0],bi=MH.button(pr,{label:'أدخل المغناطيس',main:1,on:()=>move(0,push())}),bo=MH.button(pr,{label:'أخرج المغناطيس',main:1,on:()=>move(FAR,push())});
  MH.button(pr,{label:'من جديد',on(){loop.stop();Object.assign(I,{d:FAR,to:FAR,v:0,rec:[],old:null,time:0,rest:9,peak:0,last:null});paint()}});
  const st=MH.strip(a),law=MH.laws(a,['مغناطيس يتحرك ← يظهر توتر وتيار','مغناطيس ساكن ← لا توتر ولا تيار','حركة أسرع أو لفات أكثر ← توتر أكبر','تغيير القطب أو جهة الحركة ← ينعكس التيار'].map(t=>['var(--ink)',t]));law.classList.add('say');law.setAttribute('aria-label','الخلاصة');

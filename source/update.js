@@ -40,3 +40,18 @@ if(R.form){document.getElementById('cw').hidden=false;b.onclick=()=>{msg.textCon
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({access_key:R.form,subject:'محاكاة: رسالة جديدة',from_name:'محاكاة',name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),version:R.version})});
    const j=await r.json();if(!r.ok||!j.success)throw Error(j.message);f.reset();msg.innerHTML='<span class="ok">وصلت رسالتك. شكرا لك.</span>'}
   catch{msg.innerHTML='<span class="no">لم تُرسل الرسالة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة. نص رسالتك محفوظ هنا.</span>'}send.disabled=false}}}
+
+// ---------- full-screen display for the classroom: the page is enlarged until it fills the screen, like a slide ----------
+{const H=document.documentElement,sim=document.getElementById('sim'),b=document.getElementById('show'),t=b.querySelector('span'),can=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+let on=false,last=0,job=0;
+const full=()=>document.fullscreenElement||document.webkitFullscreenElement,set=z=>{sim.style.width=innerWidth/z+'px';sim.style.transform=z===1?'':`scale(${z})`},tall=()=>sim.offsetHeight;
+function fit(n=0){if(!on||sim.hidden)return;let z=2.6;for(;z>.9;z-=.05){if(innerWidth/z<960&&z>1)continue;set(z);if(tall()*z<=innerHeight+1&&sim.scrollWidth<=sim.clientWidth+1)break}
+ z=Math.max(.9,z);set(z);last=tall();H.style.setProperty('--tall',last*z+'px');cancelAnimationFrame(job);job=requestAnimationFrame(()=>requestAnimationFrame(()=>{if(on&&n<3&&Math.abs(tall()-last)>2)fit(n+1)}))}
+function mode(v){if(v===on)return;on=v;H.classList.toggle('present',v);t.textContent=v?'إنهاء العرض':'ملء الشاشة';if(v){scrollTo(0,0);fit()}else{sim.style.width=sim.style.transform='';H.style.removeProperty('--tall')}}
+const quit=()=>{if(full())(document.exitFullscreen||document.webkitExitFullscreen).call(document);mode(false)};
+b.hidden=!can;b.onclick=()=>{if(on)return quit();const r=(H.requestFullscreen||H.webkitRequestFullscreen).call(H);r?.catch?.(()=>{});mode(true)};
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{if(!full())mode(false);else fit()});
+addEventListener('resize',()=>fit());addEventListener('mh-page',()=>{if(!on)return;if(sim.hidden)quit();else fit()});
+sim.addEventListener('click',()=>{if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(on&&Math.abs(tall()-last)>2)fit()}))});
+// a slide remote sends PageDown / PageUp: next or previous page of the simulator
+addEventListener('keydown',e=>{if(!on||e.key!=='PageDown'&&e.key!=='PageUp')return;e.preventDefault();const a=[...document.querySelectorAll('#tabs button')],i=a.findIndex(x=>x.ariaCurrent==='page'||x.getAttribute('aria-current')==='page');a[i+(e.key==='PageDown'?1:-1)]?.click()},true)}

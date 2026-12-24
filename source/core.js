@@ -46,7 +46,7 @@ function plot(el,o){
  const wrap=node(el,'<div></div>'),svg=node(wrap,`<svg class="plot" role="img" aria-label="${o.label}"></svg>`),cid='c'+(++uid);
  let A=null,G=null,items=[],track=null,cur=.6,ci=null,ct=null;
  if(o.cursor){const id='r'+(++uid);const n=node(wrap,`<div><label for="${id}" class="soft">مؤشر القراءة: <bdi></bdi></label><input type="range" id="${id}" min="0" max="1000" value="600"></div>`);ci=$(n,'input');ct=$(n,'bdi');ci.oninput=()=>{cur=ci.value/1000;o.onCursor&&o.onCursor();paint()};
-  const pt=e=>{if(!G)return;const r=svg.getBoundingClientRect();cur=Math.max(0,Math.min(1,(e.clientX-r.left-G.L)/G.pw));ci.value=cur*1000;o.onCursor&&o.onCursor();paint()};
+  const pt=e=>{if(!G)return;cur=Math.max(0,Math.min(1,(at(e,svg)[0]-G.L)/G.pw));ci.value=cur*1000;o.onCursor&&o.onCursor();paint()};
   svg.style.cursor='crosshair';svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);pt(e)};svg.onpointermove=e=>{if(e.buttons)pt(e)}}
  function layout(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!A)return G=null;const fs=parseFloat(getComputedStyle(document.documentElement).fontSize)/16;
   const sx=nice((A.x1-A.x0)/(W<540?5:10)),sy=A.sy||nice((A.y1-A.y0)/5);
@@ -77,22 +77,24 @@ function plot(el,o){
 
 // ---- ready-made pages ----
 function equations(el,list){node(el,`<div class="eqs">${list.map(e=>`<div><h3>${e.title}</h3><div class="eq">${e.eq}</div>${e.note?`<p class="soft">${e.note}</p>`:''}</div>`).join('')}</div>`)}
+// pointer position in the drawing's own pixels, also when the page is enlarged for the class
+function at(e,svg){const r=svg.getBoundingClientRect(),z=svg.clientWidth/r.width||1;return[(e.clientX-r.left)*z,(e.clientY-r.top)*z]}
 // ---- registry and routing ----
 let clean=[];
 const add=s=>{sims[s.id]=s};
 function leave(){for(const f of clean)try{f()}catch(e){console.error(e)}clean=[]}
 function go(id,pg){location.hash=id?`${id}-${pg||sims[id].pages[0].id}`:'home'}
 function route(){leave();const[id,pg]=location.hash.slice(1).split('-'),s=sims[id],home=document.getElementById('home'),sim=document.getElementById('sim');
- home.hidden=!!s;sim.hidden=!s;if(!s){document.title='محاكاة';scrollTo(0,0);return}
+ home.hidden=!!s;sim.hidden=!s;if(!s){document.title='محاكاة';scrollTo(0,0);dispatchEvent(new Event('mh-page'));return}
  const p=s.pages.find(x=>x.id===pg)||s.pages[0];document.title=s.title+' · محاكاة';$(sim,'h1').textContent=s.title;
  const tabs=$(sim,'#tabs');tabs.innerHTML='';s.pages.forEach(x=>{const b=node(tabs,`<button type="button" id="tab-${x.id}" ${x===p?'aria-current="page"':''} aria-pressed="${x===p}">${x.label}</button>`);b.onclick=()=>{go(s.id,x.id)}});
  const old=$(sim,'#page'),el=old.cloneNode(false);old.replaceWith(el);el.className='s-'+s.id;
  const api={calm,go:x=>go(s.id,x),refresh:route,onLeave:f=>clean.push(f),
   // loop(fn): fn(dt seconds) runs each frame until stop(), or until fn returns false, or the page is left
   loop(fn){let on=false,last=0,r=0;const t=ts=>{if(!on)return;const dt=last?Math.min(.05,(ts-last)/1e3):0;last=ts;if(fn(dt)===false){on=false;return}r=requestAnimationFrame(t)};const c={start(){if(on)return;on=true;last=0;r=requestAnimationFrame(t)},stop(){on=false;cancelAnimationFrame(r)},get on(){return on}};clean.push(c.stop);return c}};
- const c=p.render(el,api);if(typeof c==='function')clean.push(c);scrollTo(0,0)}
+ const c=p.render(el,api);if(typeof c==='function')clean.push(c);scrollTo(0,0);dispatchEvent(new Event('mh-page'))}
 function boot(order){document.getElementById('tiles').innerHTML=order.filter(([id])=>sims[id]).map(([id,name,icon])=>`<a href="#${id}-${sims[id].pages[0].id}"><div><svg viewBox="0 0 120 120" aria-hidden="true">${icon}</svg></div><span>${name}</span></a>`).join('');
  const b=document.getElementById('big');b.onclick=()=>{const on=document.documentElement.classList.toggle('big');b.setAttribute('aria-pressed',on);route()};
  addEventListener('hashchange',route);route()}
-return{calm,sims,add,go,boot,node,fix,sig,need,giv,dig,exactField,num,m,sub,frac,pick,slider,seg,toggle,button,readout,stage,svgSym,arrow,plot,nice,equations};
+return{at,calm,sims,add,go,boot,node,fix,sig,need,giv,dig,exactField,num,m,sub,frac,pick,slider,seg,toggle,button,readout,stage,svgSym,arrow,plot,nice,equations};
 })();
