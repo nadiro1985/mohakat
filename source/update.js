@@ -19,7 +19,18 @@ if(site&&(here||onSite)){
   catch{say('لم يكتمل التحميل. أعد المحاولة.')}btn.disabled=false}
  btn.onclick=()=>found?take():(say('جار البحث…'),check(false));
  if(navigator.onLine)check(true);
- if(onSite&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ // tells people when this device holds a copy that opens without internet
+ if(onSite)(async()=>{const off=document.getElementById('off'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),icon=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  const show=(t,ok)=>{off.textContent=t;off.className=ok?'ok':'';off.hidden=false};
+  if(!('serviceWorker'in navigator)||!window.caches)return show('هذا المتصفح لا يحفظ المنصة للعمل دون إنترنت. افتحها في Safari أو Chrome.');
+  const has=()=>caches.open('mohakat').then(c=>c.match(site,{ignoreVary:true})).then(Boolean);
+  const done=()=>show(ios&&!icon?'لوضعها على الشاشة: مشاركة ثم «إضافة إلى الشاشة الرئيسية». بعدها افتح الأيقونة مرة واحدة والإنترنت متصل.':'✓ محفوظة على هذا الجهاز وتعمل دون إنترنت.',!(ios&&!icon));
+  try{if(navigator.serviceWorker.controller&&await has()){done();navigator.serviceWorker.register('sw.js').catch(()=>{});return}
+   show('جار الحفظ للعمل دون إنترنت… لا تغلق الصفحة.');
+   await navigator.serviceWorker.register('sw.js');
+   await Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(n,120000))]);
+   if(!await has())throw 0;navigator.storage?.persist?.().catch(()=>{});done()}
+  catch{show('لم يكتمل الحفظ للعمل دون إنترنت. تأكد من الاتصال ثم أعد فتح الصفحة.')}})();
 }}
 
 // ---------- contact box: the message goes to the form service, which forwards it by e-mail; the address is never in this file ----------
