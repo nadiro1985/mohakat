@@ -1,0 +1,18 @@
+.s-rc .pair>div{display:flex;flex-direction:column;gap:8px}
+.s-rc .scene{height:auto;aspect-ratio:350/258}
+.s-rc .scene text{font-size:16px}.s-rc .scene .tag{font-size:16.5px}
+.s-rc .scene [data-k]{cursor:pointer}
+.s-rc .cap{text-align:center;font-weight:600;line-height:1.5;min-height:1.5em}
+.s-rc .graph{position:relative}.s-rc .graph .soft{position:absolute;left:0;bottom:0;font-size:.875rem;line-height:1.4;pointer-events:none}
+.s-rc .plot{height:clamp(230px,24vw,296px);cursor:crosshair}
+.s-rc .plot g text{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.s-rc .qs button{padding-inline:4px}
+.s-rc .off{opacity:.45}
+.s-rc .strip div{white-space:nowrap}
+@media(max-width:559px){.s-rc .strip{grid-template-columns:1fr 1fr}}
+@media(min-width:1120px){html.big .s-rc .pair{grid-template-columns:1fr 1fr}}
+@media(max-width:1119px){html.big .s-rc .pair{grid-template-columns:minmax(0,1fr)}}
+html.big .s-rc .strip{grid-template-columns:1fr 1fr}
+html.big .s-rc .scene{max-width:520px;margin-inline:auto}
+@media(min-width:860px) and (max-width:1119px){.s-rc .pair{grid-template-columns:minmax(0,1fr)}.s-rc .scene{max-width:400px;margin-inline:auto}}
+@media(max-width:859px){.s-rc .pair{display:contents}.s-rc .pair>div:first-child{order:-3}.s-rc .play{order:-2}.s-rc .pair>div:last-child{order:-1}}

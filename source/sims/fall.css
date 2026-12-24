@@ -1,0 +1,12 @@
+.s-fall .duo{display:flex;flex-wrap:wrap;gap:12px 14px}
+.s-fall .duo>.scene{flex:1.25 1 24rem;width:auto;height:340px}
+.s-fall .duo>.graph{flex:1 1 19rem;display:flex;flex-direction:column;gap:4px}
+.s-fall .graph .plot{height:290px}
+.s-fall .graph .row{justify-content:space-between}
+.s-fall .fld .val bdi{width:auto;min-width:2.6rem}
+.s-fall button:disabled{opacity:.38;text-decoration:line-through}
+@media(min-width:860px){.s-fall .formulas{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}.s-fall .formulas.four{grid-template-columns:repeat(auto-fit,minmax(9.6rem,1fr))}.s-fall .duo.tall>.scene{height:366px}.s-fall .duo.tall .plot{height:312px}.s-fall .strip.five{grid-template-columns:repeat(auto-fit,minmax(7.3rem,1fr));gap:0 18px;font-size:1.06rem}}
+@media(max-width:560px){.s-fall .strip.three{grid-template-columns:1fr}}
+@media(max-width:859px){.s-fall .duo{display:contents}.s-fall .duo>.scene{order:-3;width:100%;flex:none;height:310px}.s-fall .play{order:-2}.s-fall .duo>.graph{order:-1;flex:none}.s-fall .graph .plot{height:250px}}
+@media(min-width:1100px){html.big .s-fall .duo>.scene{flex-basis:17rem}html.big .s-fall .duo>.graph{flex-basis:14rem}html.big .s-fall .graph button{padding-inline:9px}html.big .s-fall .strip.five{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}}
+@media(min-width:860px){html.big .s-fall .strip.three{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}html.big .s-fall .formulas:not(.four){grid-template-columns:repeat(3,auto)}html.big .s-fall .duo.tall>.scene{height:348px}}

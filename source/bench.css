@@ -1,0 +1,36 @@
+:root{--amber:light-dark(#a84e00,#ffb45e);--brown:light-dark(#87452a,#dba98f);--violet:light-dark(#7a2aa8,#d3a0ff);--leaf:light-dark(#08704a,#63d6a0)}
+.bench{display:grid;gap:14px 26px;grid-template-columns:minmax(0,1fr)}
+.bench>.ctl{display:flex;flex-direction:column;gap:9px}
+.scene{display:block;width:100%;direction:ltr;border-radius:10px}
+.scene text{fill:var(--ink);font-size:.95rem;font-variant-numeric:tabular-nums}
+.scene .tag{font-weight:600;font-size:1.05rem;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+.fld>label{color:var(--c);font-weight:600}.fld .val{display:flex;align-items:center;gap:7px;direction:ltr}
+.fld .val bdi{width:2.1rem;text-align:left}
+.fld .val input{width:5rem;min-height:44px;padding:2px 8px;font-weight:600;border:2px solid var(--c);text-align:center;color:var(--c)}
+.fld>input{grid-column:1/-1;height:24px;accent-color:var(--c)}
+.fld.calc .val input{border-style:dashed;background:var(--field)}
+.fld.calc>input{opacity:.35}
+.show{border:1.5px solid var(--line);border-radius:10px;margin:0;padding:2px 12px 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+.show legend{font-weight:600;padding-inline:6px}
+.show label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;color:var(--c);font-weight:600;line-height:1.25}
+.show input{width:21px;height:21px;margin:0;accent-color:var(--c);flex:none}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:5px 16px 6px}.card h3{margin-bottom:2px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:0 20px;direction:ltr}
+.out div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-weight:600;color:var(--c)}
+.formulas{direction:ltr;text-align:left;font-size:1.1rem;line-height:1.7;display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:0 20px}
+.pair{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.play{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center}.play button{min-width:6rem}
+.play b{direction:ltr;min-width:4.6rem;text-align:left;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.play{grid-template-columns:1fr 1fr}.play input{grid-column:1}.play b{text-align:center}}
+@media(min-width:860px){.bench{grid-template-columns:21rem minmax(0,1fr);grid-template-areas:"c s"}.bench>.ctl{grid-area:c}.bench>.main{grid-area:s}.pair{grid-template-columns:1fr 1.25fr}}
+.bench>.main{display:flex;flex-direction:column;gap:12px}
+@media(max-width:859px){.bench>.main{order:-1}}
+.out.strip{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));background:var(--field);border-radius:10px;padding:5px 16px;font-size:1.12rem}
+.main>.row button{padding-inline:13px}
+@media(min-width:860px){.fld .val input{min-height:43px}.show label{min-height:36px}.bench>.ctl{gap:7px}}
+#about section{text-align:center;padding-block:clamp(30px,6vw,64px)}#about section p{margin-inline:auto;font-size:1.25rem}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:22px;width:min(25rem,calc(100vw - 28px))}dialog::backdrop{background:#0009}
+dialog form{text-align:start;display:flex;flex-direction:column;gap:6px}dialog label{font-weight:600;margin-top:6px}dialog input[type=text],dialog input[type=email],dialog textarea{width:100%;min-height:46px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:inherit;font:inherit;padding:6px 12px}dialog #cn,dialog textarea{direction:rtl;text-align:right}dialog #ce{direction:ltr;text-align:left}dialog textarea{min-height:120px;resize:vertical}dialog .row{margin-top:12px}
+/* large font on a projector: less empty space, so that the results and the first laws stay above the fold */
+@media(min-width:860px){html.big #tabs{padding-block:7px}html.big #tabs button{min-height:44px}html.big #top .w{padding-block:5px}html.big #page{padding-block:14px}html.big .bench>.main{gap:8px}html.big .out.strip{grid-template-columns:repeat(auto-fit,minmax(6.9rem,1fr));gap:0 14px;font-size:1.02rem}html.big .formulas{font-size:1rem;line-height:1.55;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}}

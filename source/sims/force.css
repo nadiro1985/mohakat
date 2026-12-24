@@ -1,0 +1,26 @@
+/* lab: P and R_N on the first line, the three cases on the second; the case that is happening is marked */
+.s-force .laws3{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px 8px;padding-inline:8px}
+.s-force .laws3>div{grid-column:span 2;padding:0 8px;border-radius:8px;white-space:nowrap}
+.s-force .laws3 [dir]{display:inline-block;margin-left:10px}
+.s-force .cases button{flex:1 1 9.4rem;padding-inline:8px}
+.s-force .laws3>:nth-child(-n+2){grid-column:span 3}
+.s-force .laws3 .now{background:var(--field);box-shadow:inset 0 0 0 2px var(--pen)}
+.s-force .laws3 [dir]{font-size:1rem;color:var(--pen);font-weight:600}
+.s-force .five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.s-force .state{grid-template-columns:1fr 1fr 1.6fr}
+.s-force .state span,.s-force .five span{white-space:nowrap}
+@media(max-width:1099px){.s-force .laws3>div:nth-child(n){grid-column:span 6}.s-force .five{grid-template-columns:1fr 1fr}.s-force .state{grid-template-columns:1fr 1fr}.s-force .state>:last-child{grid-column:span 2}.s-force .pair{grid-template-columns:minmax(0,1fr)}}
+/* weight: table of measurements */
+.s-force .tbl{background:var(--field);border-radius:10px;padding:5px 12px;overflow-x:auto;direction:ltr}
+.s-force table{border-collapse:collapse;font-weight:600;font-variant-numeric:tabular-nums}
+.s-force th,.s-force td{padding:1px 0;width:3.7rem;min-width:3.7rem;text-align:center;line-height:1.6}
+.s-force th{width:5.6rem;min-width:5.6rem;text-align:left}
+.s-force td:nth-child(2){background:var(--bg)}
+.s-force tr:first-child td:nth-child(2){border-radius:8px 8px 0 0}.s-force tr:last-child td:nth-child(2){border-radius:0 0 8px 8px}
+/* balance: the three conditions */
+.s-force .cond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 24px}
+.s-force .cond>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-weight:600}
+@media(max-width:1099px){.s-force .cond{grid-template-columns:minmax(0,1fr)}}
+.big .s-force .laws3 [dir]{font-size:.84rem;margin-left:6px}.big .s-force .laws3>div{padding-inline:5px}
+@media(max-width:859px){.s-force .main>.pair{display:contents}.s-force .main>.pair>:first-child{order:-3}.s-force .main>.pair+*{order:-2}.s-force .main>.pair>:last-child{order:-1}}
+@media(min-width:1100px){html.big .s-force .formulas.laws3{grid-template-columns:repeat(6,minmax(0,1fr))}html.big .s-force .strip.five{grid-template-columns:repeat(5,minmax(0,1fr))}html.big .s-force .laws3>div{padding:0 3px}html.big .s-force .laws3 [dir]{font-size:.82rem;margin-left:4px}}

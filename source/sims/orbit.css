@@ -1,0 +1,14 @@
+.s-orbit table{width:100%;direction:ltr;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;line-height:1.35}
+.s-orbit th,.s-orbit td{padding:5px 3px;border-bottom:1px solid var(--line)}.s-orbit td{font-weight:600}.s-orbit td:first-child{text-align:left}
+.s-orbit th{font-weight:600;vertical-align:bottom}.s-orbit th small{display:block;font-size:.8rem;font-weight:400;color:var(--soft)}
+.s-orbit .rt{display:inline-flex;vertical-align:middle}.s-orbit .rt svg{width:.7em;flex:none;height:auto;align-self:stretch}.s-orbit .rt>span{border-top:1.6px solid;padding-top:2px}
+.s-orbit .vc{position:relative;display:inline-block}.s-orbit .vc svg{position:absolute;left:0;top:0;width:100%;height:.3em}
+.s-orbit .seg.auto{grid-auto-columns:auto}
+@media(max-width:480px){html.big .s-orbit .seg.auto{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+.s-orbit .formulas{grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr))}
+.s-orbit .pair .plot{height:clamp(270px,27vw,346px)}
+.s-orbit .fig{max-width:420px;margin-inline:auto}
+.s-orbit .eqs{gap:14px 34px}.s-orbit .eq{font-size:clamp(1.15rem,1.7vw,1.35rem);line-height:1.75;padding:4px 0}
+.s-orbit .tw{overflow-x:auto}
+.s-orbit .strip span{white-space:nowrap}.s-orbit .strip.areas{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
+@media(max-width:859px){.s-orbit .main>.pair{display:contents}.s-orbit .main>.pair>:first-child{order:-3}.s-orbit .main>.pair+.play{order:-2}.s-orbit .main>.pair>:last-child{order:-1}}

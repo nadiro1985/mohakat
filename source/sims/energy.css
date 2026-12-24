@@ -1,0 +1,10 @@
+.s-energy .say{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-block:-7px;line-height:1.6;min-height:1.6em}
+.s-energy .say p{font-weight:600}.s-energy .say span{color:var(--soft);font-size:.95rem}
+@media(min-width:560px){.s-energy .strip{display:flex;gap:0 16px}.s-energy .strip div{flex:1 1 auto}}
+.s-energy .strip span{white-space:nowrap}
+.s-energy .cmp{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:-6px;padding-inline:16px;color:var(--soft)}
+.s-energy .formulas{display:flex;flex-wrap:wrap;gap:0 30px}.s-energy .formulas div{white-space:nowrap}
+.s-energy .formulas{align-items:center}.s-energy .auto{grid-auto-columns:auto}
+.s-energy .two{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.s-energy .plot{height:clamp(250px,24vw,320px)}
+@media(max-width:560px){.s-energy .say{min-height:3.2em;align-content:flex-start}}

@@ -1,0 +1,18 @@
+.s-light .hd{touch-action:none;cursor:grab}
+.s-light .hd:active{cursor:grabbing}
+.s-light .ov{text-decoration:overline;text-decoration-thickness:1.5px}
+.s-light .f>span:last-child:has(.ov){padding-top:.5em}
+/* transport: the free place holds one sentence instead of a time slider */
+.s-light .play{grid-template-columns:auto auto minmax(0,1fr)}
+.s-light .play b{direction:rtl;text-align:start;line-height:1.5}
+@media(max-width:560px){.s-light .play{grid-template-columns:1fr 1fr}.s-light .play b{grid-column:1/-1;min-height:3em}}
+.s-light .laws3 .formulas{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));align-items:center;row-gap:8px}
+@media(min-width:860px){html.big .s-light .laws3 .formulas{grid-template-columns:repeat(3,auto)}}
+/* field of the mirror: the list 1, 2, 3, 4, 5 stays on one line, so the strip never changes its height */
+.s-light .fov .strip span{white-space:nowrap}
+@media(min-width:560px){.s-light .fov .strip{display:flex;gap:0 14px}.s-light .fov .strip div{flex:1 1 auto}}
+@media(max-width:559px){html:not(.big) .s-light .fov .strip{grid-template-columns:1fr 1.65fr;gap:0 12px}}
+.s-light .med{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
+/* refraction: graph beside the disc */
+@media(min-width:860px){.s-light .pair .plot{height:clamp(208px,calc(29vw - 58px),312px)}}
+.s-light .pair .seg button{padding-inline:4px}

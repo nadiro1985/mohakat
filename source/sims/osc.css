@@ -1,0 +1,22 @@
+.s-osc{--h:clamp(340px,calc(100vh - 380px),500px)}
+.s-osc .duo{display:grid;gap:8px 12px;grid-template-columns:minmax(0,1fr)}
+.s-osc .gr{position:relative}
+.s-osc .cap{position:absolute;top:0;right:18px;line-height:1.75rem;font-weight:600;font-size:.95rem;white-space:nowrap}
+.s-osc .cap .cmp{color:var(--soft);margin-inline-start:10px}
+.s-osc .duo.pend .scene{height:320px}.s-osc .duo .plot{height:250px}
+.s-osc .duo.spring .scene{height:calc(156px + var(--x,0px))}
+.s-osc .formulas.three{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.s-osc .watch{direction:ltr;font-size:1.7rem;line-height:46px;font-weight:600;font-variant-numeric:tabular-nums}
+.s-osc .tb table{width:100%;direction:ltr;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+.s-osc .tb :is(td,th){border:1px solid var(--line);padding:1px 4px;text-align:center;font-weight:600}
+.s-osc .tb th{background:var(--field)}.s-osc .tb :is(td,th):nth-child(n+4){color:var(--leaf)}
+@media(max-width:560px){.s-osc .cap{font-size:.84rem}.s-osc .formulas{font-size:1rem}}
+.s-osc .duo.tall{--h:clamp(368px,calc(100vh - 352px),528px)}
+@media(min-width:1100px){.s-osc .duo.pend{grid-template-columns:20.5rem minmax(0,1fr)}.s-osc .duo.pend :is(.scene,.plot){height:var(--h)}
+.s-osc .duo.spring .scene{height:152px}.s-osc .duo.spring .plot{height:calc(var(--h) - 160px)}}
+/* the scene stays in view while the teacher scrolls the longer controls column */
+@media(min-width:860px) and (min-height:640px){.s-osc .bench>.main{position:sticky;top:8px;align-self:start}}
+@media(max-width:859px){.s-osc .duo{display:contents}.s-osc .duo>.scene{order:-3}.s-osc .main>.play{order:-2}.s-osc .duo>.gr{order:-1}.s-osc .main .pend.duo>.scene{height:320px}}
+@media(min-width:1100px){html.big .s-osc .duo.spring .scene{height:198px}html.big .s-osc .duo.spring .plot{height:calc(var(--h) - 176px)}}
+@media(min-width:860px){html.big .s-osc .formulas{grid-template-columns:auto auto}html.big .s-osc .formulas.three{grid-template-columns:repeat(3,auto)}html.big .s-osc .eq{font-size:1.42rem}}
+@media(min-width:1100px){html.big .s-osc .duo.pend{grid-template-columns:15rem minmax(0,1fr)}}

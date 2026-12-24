@@ -1,0 +1,33 @@
+.s-ohm{--glow:light-dark(#ff9f68,#ffb27d)}
+.s-ohm .scene{height:clamp(320px,26vw,330px)}
+.s-ohm .scene.low{height:300px}.s-ohm .plot{height:300px}
+@media(max-width:859px){.s-ohm .scene{height:350px}.s-ohm .scene.tall{height:410px}.s-ohm .scene.low{height:250px}}
+.s-ohm .duo{display:grid;gap:12px}.s-ohm .duo.two .scene{background:var(--paper)}
+@media(min-width:860px){.s-ohm .duo.two{grid-template-columns:1fr 1fr}}
+.s-ohm .tap{cursor:pointer}
+.s-ohm .tap:focus{outline:none}
+.s-ohm .tap:focus-visible .hit{stroke:var(--red);stroke-width:3}
+.s-ohm .tap:hover .hit{fill:var(--sky);opacity:.35}
+.s-ohm .say:empty{display:none}
+.s-ohm .play .say{grid-column:3/-1;line-height:1.4}
+@media(max-width:560px){.s-ohm .play .say{grid-column:1/-1;min-height:2.8em}}
+.s-ohm .six{grid-template-columns:repeat(6,auto);gap:0 18px}
+@media(max-width:699px){.s-ohm .six{grid-auto-flow:column;grid-template:repeat(3,auto)/1fr 1fr}}
+.s-ohm .four{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.s-ohm .tab{border-collapse:collapse;width:100%;direction:ltr;table-layout:fixed;font-variant-numeric:tabular-nums}
+.s-ohm .tab td,.s-ohm .tab th{border:1px solid var(--line);padding:2px;text-align:center;height:2rem;white-space:nowrap;font-weight:600;font-size:min(1rem,3.7vw)}
+.s-ohm .tab th{width:3.9rem}
+.s-ohm .theory{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
+.s-ohm .theory .card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:center;padding:10px}
+.s-ohm .scene.mini{height:216px}
+.s-ohm .theory .big{direction:ltr;text-align:left;font-size:1.4rem;font-weight:600;line-height:1.6}
+@media(max-width:560px){.s-ohm .theory .card{grid-template-columns:minmax(0,1fr)}}
+.s-ohm .safe{margin-top:14px;padding:8px 16px;border:2px solid var(--red);border-radius:10px;color:var(--red);font-weight:600}
+.s-ohm .cases{grid-auto-columns:auto}
+.s-ohm .plot text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+@media(max-width:560px){.s-ohm .quad{display:grid;grid-template-columns:1fr 1fr}}
+.s-ohm .six span{white-space:nowrap}
+/* large font on a phone: the circuit cannot grow, so its labels keep the size that fits (17px) */
+@media(max-width:560px){html.big .s-ohm .scene :is(.tag,text){font-size:.84rem}}
+@media(min-width:700px){html.big .s-ohm .six{grid-template-columns:repeat(3,1fr)}html.big .s-ohm .duo.two{grid-template-columns:1fr}}
+@media(max-width:859px){.s-ohm .main>.pair{display:contents}.s-ohm .main>.pair>:first-child{order:-3}.s-ohm .main>.pair+*{order:-2}.s-ohm .main>.pair>:last-child{order:-1}}
