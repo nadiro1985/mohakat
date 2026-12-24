@@ -24,7 +24,7 @@ if(site&&(here||onSite)){
 
 // ---------- contact box: the message goes to the form service, which forwards it by e-mail; the address is never in this file ----------
 {const R=/*RELEASE*/{},b=document.getElementById('cbtn'),d=document.getElementById('cbox'),f=d.querySelector('form'),msg=f.querySelector('.fb'),send=f.querySelector('.go');
-if(R.form){b.hidden=false;b.onclick=()=>{msg.textContent='';d.showModal()};document.getElementById('cx').onclick=()=>d.close();
+if(R.form){document.getElementById('cw').hidden=false;b.onclick=()=>{msg.textContent='';d.showModal()};document.getElementById('cx').onclick=()=>d.close();
  f.onsubmit=async e=>{e.preventDefault();if(f.botcheck.checked)return;send.disabled=true;msg.textContent='جار الإرسال…';
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({access_key:R.form,subject:'محاكاة: رسالة جديدة',from_name:'محاكاة',name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),version:R.version})});
    const j=await r.json();if(!r.ok||!j.success)throw Error(j.message);f.reset();msg.innerHTML='<span class="ok">وصلت رسالتك. شكرا لك.</span>'}

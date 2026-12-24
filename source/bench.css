@@ -29,8 +29,8 @@
 .out.strip{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));background:var(--field);border-radius:10px;padding:5px 16px;font-size:1.12rem}
 .main>.row button{padding-inline:13px}
 @media(min-width:860px){.fld .val input{min-height:43px}.show label{min-height:36px}.bench>.ctl{gap:7px}}
-#about section{text-align:center;padding-block:clamp(30px,6vw,64px)}#about section p{margin-inline:auto;font-size:1.25rem}
 dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:22px;width:min(25rem,calc(100vw - 28px))}dialog::backdrop{background:#0009}
 dialog form{text-align:start;display:flex;flex-direction:column;gap:6px}dialog label{font-weight:600;margin-top:6px}dialog input[type=text],dialog input[type=email],dialog textarea{width:100%;min-height:46px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:inherit;font:inherit;padding:6px 12px}dialog #cn,dialog textarea{direction:rtl;text-align:right}dialog #ce{direction:ltr;text-align:left}dialog textarea{min-height:120px;resize:vertical}dialog .row{margin-top:12px}
 /* large font on a projector: less empty space, so that the results and the first laws stay above the fold */
 @media(min-width:860px){html.big #tabs{padding-block:7px}html.big #tabs button{min-height:44px}html.big #top .w{padding-block:5px}html.big #page{padding-block:14px}html.big .bench>.main{gap:8px}html.big .out.strip{grid-template-columns:repeat(auto-fit,minmax(6.9rem,1fr));gap:0 14px;font-size:1.02rem}html.big .formulas{font-size:1rem;line-height:1.55;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}}
+#home footer #cbtn{background:none;border:0;padding:12px 6px;margin:-12px -2px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}

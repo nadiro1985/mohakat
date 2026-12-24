@@ -83,7 +83,7 @@ const add=s=>{sims[s.id]=s};
 function leave(){for(const f of clean)try{f()}catch(e){console.error(e)}clean=[]}
 function go(id,pg){location.hash=id?`${id}-${pg||sims[id].pages[0].id}`:'home'}
 function route(){leave();const[id,pg]=location.hash.slice(1).split('-'),s=sims[id],home=document.getElementById('home'),sim=document.getElementById('sim');
- const ab=!s&&id==='about';document.getElementById('about').hidden=!ab;home.hidden=!!s||ab;sim.hidden=!s;if(!s){document.title=ab?'حول المنصة · محاكاة':'محاكاة';scrollTo(0,0);return}
+ home.hidden=!!s;sim.hidden=!s;if(!s){document.title='محاكاة';scrollTo(0,0);return}
  const p=s.pages.find(x=>x.id===pg)||s.pages[0];document.title=s.title+' · محاكاة';$(sim,'h1').textContent=s.title;
  const tabs=$(sim,'#tabs');tabs.innerHTML='';s.pages.forEach(x=>{const b=node(tabs,`<button type="button" id="tab-${x.id}" ${x===p?'aria-current="page"':''} aria-pressed="${x===p}">${x.label}</button>`);b.onclick=()=>{go(s.id,x.id)}});
  const old=$(sim,'#page'),el=old.cloneNode(false);old.replaceWith(el);el.className='s-'+s.id;

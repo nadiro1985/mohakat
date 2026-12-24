@@ -45,7 +45,6 @@ input[type=range]{direction:ltr;width:100%;height:34px;margin:0;accent-color:var
 #tiles svg{width:78%;height:78%;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #tiles span{padding:12px 10px 14px;text-align:center;font-weight:600;font-size:clamp(16px,1.5vw,19px);line-height:1.4}
 #home footer{margin-top:clamp(20px,3vw,34px);text-align:center;color:var(--soft);font-size:.9rem}#home footer a{color:inherit;display:inline-block;padding:10px 4px;text-underline-offset:4px}
-#about{padding-block:16px 40px}#about section{background:var(--bg);border-radius:14px;padding:clamp(18px,3vw,36px);margin-top:14px;font-size:1.1rem}#about h1{font-size:1.9rem}#about p{margin-top:14px;max-width:44rem}#about section a{color:var(--pen)}#about .back{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:10px;background:var(--btn);color:var(--btnt);text-decoration:none;font-weight:600}
 #upd{margin-top:6px}#upd p{margin-top:6px;min-height:1.6rem}
 /* simulator frame */
 #top{background:var(--bg)}
@@ -117,11 +116,11 @@ summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weig
 .out.strip{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));background:var(--field);border-radius:10px;padding:5px 16px;font-size:1.12rem}
 .main>.row button{padding-inline:13px}
 @media(min-width:860px){.fld .val input{min-height:43px}.show label{min-height:36px}.bench>.ctl{gap:7px}}
-#about section{text-align:center;padding-block:clamp(30px,6vw,64px)}#about section p{margin-inline:auto;font-size:1.25rem}
 dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:22px;width:min(25rem,calc(100vw - 28px))}dialog::backdrop{background:#0009}
 dialog form{text-align:start;display:flex;flex-direction:column;gap:6px}dialog label{font-weight:600;margin-top:6px}dialog input[type=text],dialog input[type=email],dialog textarea{width:100%;min-height:46px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:inherit;font:inherit;padding:6px 12px}dialog #cn,dialog textarea{direction:rtl;text-align:right}dialog #ce{direction:ltr;text-align:left}dialog textarea{min-height:120px;resize:vertical}dialog .row{margin-top:12px}
 /* large font on a projector: less empty space, so that the results and the first laws stay above the fold */
 @media(min-width:860px){html.big #tabs{padding-block:7px}html.big #tabs button{min-height:44px}html.big #top .w{padding-block:5px}html.big #page{padding-block:14px}html.big .bench>.main{gap:8px}html.big .out.strip{grid-template-columns:repeat(auto-fit,minmax(6.9rem,1fr));gap:0 14px;font-size:1.02rem}html.big .formulas{font-size:1rem;line-height:1.55;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}}
+#home footer #cbtn{background:none;border:0;padding:12px 6px;margin:-12px -2px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .s-rc .pair>div{display:flex;flex-direction:column;gap:8px}
 .s-rc .scene{height:auto;aspect-ratio:350/258}
 .s-rc .scene text{font-size:16px}.s-rc .scene .tag{font-size:16.5px}
@@ -303,9 +302,8 @@ html.big .s-rc .scene{max-width:520px;margin-inline:auto}
 </style>
 </head>
 <body>
-<main id="home" class="w"><h1>محاكاة</h1><nav id="tiles" aria-label="المحاكيات"></nav><footer>مجاني للاستعمال التعليمي · <a href="#about">حول المنصة</a><div id="upd" hidden><button type="button">تحديث البرنامج</button><p role="status"></p><small>النسخة <bdi id="ver"></bdi></small></div></footer></main>
-<main id="about" class="w" hidden><a class="back" href="#home"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>القائمة</a><section><h1>محاكاة</h1><p>© إنتاج النذير كحلوش، <bdi>2026</bdi></p><p><button type="button" class="go" id="cbtn" hidden>راسلنا</button></p>
-<dialog id="cbox" aria-labelledby="ch"><form><h2 id="ch">راسلنا</h2><label for="cn">الاسم</label><input type="text" id="cn" name="name" required maxlength="80" autocomplete="name"><label for="ce">البريد الإلكتروني</label><input type="email" id="ce" name="email" required maxlength="120" autocomplete="email" dir="ltr"><label for="cm">الرسالة</label><textarea id="cm" name="message" required maxlength="3000"></textarea><input type="checkbox" name="botcheck" hidden tabindex="-1"><p class="fb" role="status"></p><div class="row"><button type="submit" class="go">إرسال</button><button type="button" id="cx">إغلاق</button></div></form></dialog></section></main>
+<main id="home" class="w"><h1>محاكاة</h1><nav id="tiles" aria-label="المحاكيات"></nav><footer>مجاني للاستعمال التعليمي<span id="cw" hidden> · <button type="button" id="cbtn">راسلنا</button></span><div id="upd" hidden><button type="button">تحديث البرنامج</button><p role="status"></p><small>النسخة <bdi id="ver"></bdi></small></div></footer></main>
+<dialog id="cbox" aria-labelledby="ch"><form><h2 id="ch">راسلنا</h2><label for="cn">الاسم</label><input type="text" id="cn" name="name" required maxlength="80" autocomplete="name"><label for="ce">البريد الإلكتروني</label><input type="email" id="ce" name="email" required maxlength="120" autocomplete="email" dir="ltr"><label for="cm">الرسالة</label><textarea id="cm" name="message" required maxlength="3000"></textarea><input type="checkbox" name="botcheck" hidden tabindex="-1"><p class="fb" role="status"></p><div class="row"><button type="submit" class="go">إرسال</button><button type="button" id="cx">إغلاق</button></div></form></dialog>
 <div id="sim" hidden>
 <header id="top"><div class="w"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>القائمة</a><h1></h1><button type="button" id="big" aria-pressed="false" aria-label="تكبير الخط"><span class="lg">تكبير الخط</span><span class="sm" aria-hidden="true">أ+</span></button></div></header>
 <main class="w"><nav id="tabs" aria-label="صفحات المحاكي"></nav><section id="page"></section></main>
@@ -396,7 +394,7 @@ const add=s=>{sims[s.id]=s};
 function leave(){for(const f of clean)try{f()}catch(e){console.error(e)}clean=[]}
 function go(id,pg){location.hash=id?`${id}-${pg||sims[id].pages[0].id}`:'home'}
 function route(){leave();const[id,pg]=location.hash.slice(1).split('-'),s=sims[id],home=document.getElementById('home'),sim=document.getElementById('sim');
- const ab=!s&&id==='about';document.getElementById('about').hidden=!ab;home.hidden=!!s||ab;sim.hidden=!s;if(!s){document.title=ab?'حول المنصة · محاكاة':'محاكاة';scrollTo(0,0);return}
+ home.hidden=!!s;sim.hidden=!s;if(!s){document.title='محاكاة';scrollTo(0,0);return}
  const p=s.pages.find(x=>x.id===pg)||s.pages[0];document.title=s.title+' · محاكاة';$(sim,'h1').textContent=s.title;
  const tabs=$(sim,'#tabs');tabs.innerHTML='';s.pages.forEach(x=>{const b=node(tabs,`<button type="button" id="tab-${x.id}" ${x===p?'aria-current="page"':''} aria-pressed="${x===p}">${x.label}</button>`);b.onclick=()=>{go(s.id,x.id)}});
  const old=$(sim,'#page'),el=old.cloneNode(false);old.replaceWith(el);el.className='s-'+s.id;
@@ -2710,7 +2708,7 @@ addEventListener('hashchange',()=>{if(lost())back(document.querySelector('#sim:n
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#page button');if(!b)return;const t=b.textContent,g=b.parentElement.getAttribute('aria-label'),h=location.hash;
  setTimeout(()=>{if(lost()&&location.hash===h)back([...document.querySelectorAll('#page button')].find(x=>x.textContent===t&&x.parentElement.getAttribute('aria-label')===g))})},true)}
 // ---------- update check: runs only in the offline file, or on the platform's own site ----------
-{const R={"version": "1.0", "date": "2026-12-24", "site": "https://nadiro1985.github.io/mohakat/", "notes": ["النسخة الأولى: عشرة محاكيات."], "form": "0f356d07-8c1e-4faf-a032-a3fc2d528b89"},site=R.site,here=location.protocol==='file:',onSite=site&&location.href.startsWith(site),el=document.getElementById('upd');
+{const R={"version": "1.1", "date": "2026-12-24", "site": "https://nadiro1985.github.io/mohakat/", "notes": ["زر «راسلنا» في الصفحة الأولى."], "form": "0f356d07-8c1e-4faf-a032-a3fc2d528b89"},site=R.site,here=location.protocol==='file:',onSite=site&&location.href.startsWith(site),el=document.getElementById('upd');
 document.getElementById('ver').textContent=R.version;
 if(site&&(here||onSite)){
  el.hidden=false;const btn=el.querySelector('button'),msg=el.querySelector('p');
@@ -2734,8 +2732,8 @@ if(site&&(here||onSite)){
 }}
 
 // ---------- contact box: the message goes to the form service, which forwards it by e-mail; the address is never in this file ----------
-{const R={"version": "1.0", "date": "2026-12-24", "site": "https://nadiro1985.github.io/mohakat/", "notes": ["النسخة الأولى: عشرة محاكيات."], "form": "0f356d07-8c1e-4faf-a032-a3fc2d528b89"},b=document.getElementById('cbtn'),d=document.getElementById('cbox'),f=d.querySelector('form'),msg=f.querySelector('.fb'),send=f.querySelector('.go');
-if(R.form){b.hidden=false;b.onclick=()=>{msg.textContent='';d.showModal()};document.getElementById('cx').onclick=()=>d.close();
+{const R={"version": "1.1", "date": "2026-12-24", "site": "https://nadiro1985.github.io/mohakat/", "notes": ["زر «راسلنا» في الصفحة الأولى."], "form": "0f356d07-8c1e-4faf-a032-a3fc2d528b89"},b=document.getElementById('cbtn'),d=document.getElementById('cbox'),f=d.querySelector('form'),msg=f.querySelector('.fb'),send=f.querySelector('.go');
+if(R.form){document.getElementById('cw').hidden=false;b.onclick=()=>{msg.textContent='';d.showModal()};document.getElementById('cx').onclick=()=>d.close();
  f.onsubmit=async e=>{e.preventDefault();if(f.botcheck.checked)return;send.disabled=true;msg.textContent='جار الإرسال…';
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({access_key:R.form,subject:'محاكاة: رسالة جديدة',from_name:'محاكاة',name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),version:R.version})});
    const j=await r.json();if(!r.ok||!j.success)throw Error(j.message);f.reset();msg.innerHTML='<span class="ok">وصلت رسالتك. شكرا لك.</span>'}
